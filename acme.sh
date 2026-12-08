@@ -268,9 +268,9 @@ checkacmeca
 ip1=$(echo $ym | awk '{print $1}')
 if [[ "$ym" == *" "* && "$ym" == *":"* ]]; then
 ip2=$(echo $ym | awk '{print $2}')
-bash ~/.acme.sh/acme.sh --issue -d "$ip1" -d "$ip2" --standalone -k ec-256 --server letsencrypt --cert-profile shortlived --days 3 --insecure
+bash ~/.acme.sh/acme.sh --issue -d "$ip1" -d "$ip2" --standalone --server letsencrypt --cert-profile shortlived --days 3 --insecure
 else
-bash ~/.acme.sh/acme.sh --issue -d "$ym" --standalone -k ec-256 --server letsencrypt --cert-profile shortlived --days 3 --insecure
+bash ~/.acme.sh/acme.sh --issue -d "$ym" --standalone --server letsencrypt --cert-profile shortlived --days 3 --insecure
 fi
 bash ~/.acme.sh/acme.sh --install-cert -d "$ip1" --key-file /root/ygkkkca/private.key --fullchain-file /root/ygkkkca/cert.crt --ecc
 checktls
@@ -287,10 +287,10 @@ green "已输入的域名:$ym" && sleep 1
 checkacmeca
 checkip
 if [[ $domainIP = $v4 ]]; then
-bash ~/.acme.sh/acme.sh --issue -d ${ym} --standalone -k ec-256 --server letsencrypt --insecure
+bash ~/.acme.sh/acme.sh --issue -d ${ym} --standalone --server letsencrypt --insecure
 fi
 if [[ $domainIP = $v6 ]]; then
-bash ~/.acme.sh/acme.sh --issue -d ${ym} --standalone -k ec-256 --server letsencrypt --listen-v6 --insecure
+bash ~/.acme.sh/acme.sh --issue -d ${ym} --standalone --server letsencrypt --listen-v6 --insecure
 fi
 installCA
 checktls
@@ -317,10 +317,10 @@ case "$cd" in
 #readp "请输入登录Cloudflare的注册邮箱地址：" CFemail
 #export CF_Email="$CFemail"
 #if [[ $domainIP = $v4 ]]; then
-#bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} -k ec-256 --server letsencrypt --insecure
+#bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} --server letsencrypt --insecure
 #fi
 #if [[ $domainIP = $v6 ]]; then
-#bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} -k ec-256 --server letsencrypt --listen-v6 --insecure
+#bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} --server letsencrypt --listen-v6 --insecure
 #fi
 1 )
 yellow "请选择 Cloudflare DNS API 验证方式："
@@ -339,10 +339,10 @@ else
     export CF_Key="$GAK"
 fi
 if [[ $domainIP = $v4 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} -k ec-256 --server letsencrypt --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} --server letsencrypt --insecure
 fi
 if [[ $domainIP = $v6 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} -k ec-256 --server letsencrypt --listen-v6 --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_cf -d ${ym} --server letsencrypt --listen-v6 --insecure
 fi
 ;;
 2 )
@@ -351,10 +351,10 @@ export DP_Id="$DPID"
 readp "请复制腾讯云DNSPod的DP_Key：" DPKEY
 export DP_Key="$DPKEY"
 if [[ $domainIP = $v4 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_dp -d ${ym} -k ec-256 --server letsencrypt --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_dp -d ${ym} --server letsencrypt --insecure
 fi
 if [[ $domainIP = $v6 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_dp -d ${ym} -k ec-256 --server letsencrypt --listen-v6 --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_dp -d ${ym} --server letsencrypt --listen-v6 --insecure
 fi
 ;;
 3 )
@@ -363,10 +363,10 @@ export Ali_Key="$ALKEY"
 readp "请复制阿里云Aliyun的Ali_Secret：" ALSER
 export Ali_Secret="$ALSER"
 if [[ $domainIP = $v4 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_ali -d ${ym} -k ec-256 --server letsencrypt --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_ali -d ${ym} --server letsencrypt --insecure
 fi
 if [[ $domainIP = $v6 ]]; then
-bash ~/.acme.sh/acme.sh --issue --dns dns_ali -d ${ym} -k ec-256 --server letsencrypt --listen-v6 --insecure
+bash ~/.acme.sh/acme.sh --issue --dns dns_ali -d ${ym} --server letsencrypt --listen-v6 --insecure
 fi
 esac
 installCA
@@ -537,7 +537,7 @@ blue "当前已申请成功的证书（域名形式）："
 yellow "$caacme"
 echo
 red "========================================================================="
-green " 1. acme.sh申请letsencrypt ECC证书（支持IP证书模式、域名证书模式、DNS API模式） "
+green " 1. acme.sh申请letsencrypt证书（支持IP证书模式、域名证书模式、DNS API模式） "
 green " 2. 查询已申请成功的域名及自动续期时间点 "
 green " 3. 手动一键证书续期 "
 green " 4. 删除证书并卸载一键ACME证书申请脚本 "
